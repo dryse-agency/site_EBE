@@ -1,4 +1,5 @@
 export const siteData = {
+  url: 'https://ebe-distribuidora-marituba.eurenatosouza5.chatgpt.site',
   name: 'EBE Distribuidora',
   fullName: 'Empório Bem Estar Distribuidora',
   description: 'Vitaminas, suplementos e produtos naturais em Marituba–PA.',
@@ -87,6 +88,8 @@ export const structuredData = {
   name: siteData.fullName,
   alternateName: siteData.name,
   description: siteData.description,
+  url: siteData.url,
+  image: `${siteData.url}/og.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteData.address.street,

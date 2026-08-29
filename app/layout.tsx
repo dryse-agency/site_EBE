@@ -3,13 +3,15 @@ import { Manrope } from 'next/font/google';
 import './globals.css';
 
 const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin'] });
+const siteUrl = 'https://ebe-distribuidora-marituba.eurenatosouza5.chatgpt.site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: 'EBE Distribuidora | Vitaminas, Suplementos e Produtos Naturais',
   description:
     'Vitaminas, suplementos e produtos naturais em Marituba–PA. Conheça a EBE Distribuidora, confira nossos horários e encontre a melhor rota.',
   icons: { icon: '/favicon.svg' },
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
