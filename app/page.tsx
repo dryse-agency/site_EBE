@@ -1,8 +1,8 @@
 import type { LucideIcon } from 'lucide-react';
+import Image from 'next/image';
 import {
   ArrowDown,
   ArrowRight,
-  BadgeCheck,
   Clock3,
   Droplets,
   Dumbbell,
@@ -15,6 +15,7 @@ import {
   Sparkles,
   Star,
   Store,
+  Tag,
   Wheat,
 } from 'lucide-react';
 import { LazyMap } from '@/components/lazy-map';
@@ -53,7 +54,7 @@ function SectionHeading({
 
 function FiveStars() {
   return (
-    <span className="stars" aria-label="5 estrelas">
+    <span className="stars" aria-hidden="true">
       {[0, 1, 2, 3, 4].map((star) => <Star key={star} size={16} fill="currentColor" aria-hidden="true" />)}
     </span>
   );
@@ -63,16 +64,21 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
       <SiteHeader />
 
-      <main>
-        <section className="hero" id="inicio">
+      <main id="main-content" tabIndex={-1}>
+        <section className="hero" id="inicio" tabIndex={-1}>
           <div className="hero-orb hero-orb-one" aria-hidden="true" />
           <div className="hero-orb hero-orb-two" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">Vitaminas <i /> Suplementos <i /> Produtos naturais</p>
-              <h1>Mais saúde, energia e bem-estar para a sua rotina.</h1>
+              <h1>
+                <span>Mais saúde, energia</span>{' '}
+                <span>e bem-estar para</span>{' '}
+                <span>a sua rotina.</span>
+              </h1>
               <p className="hero-lead">
                 Vitaminas, suplementos e uma grande variedade de produtos naturais, com qualidade,
                 bons preços e um atendimento que faz a diferença.
@@ -94,16 +100,17 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="logo-stage" aria-label="Identidade visual da EBE Distribuidora">
+            <div className="logo-stage">
               <span className="stage-label">Empório Bem Estar</span>
               <div className="logo-frame">
-                <img
+                <Image
                   src="/ebe-logo.png"
                   alt="EBE — Empório Bem Estar Distribuidora"
                   width="886"
                   height="626"
-                  fetchPriority="high"
                   decoding="async"
+                  priority
+                  unoptimized
                 />
               </div>
               <div className="stage-note">
@@ -116,14 +123,26 @@ export default function Home() {
 
         <section className="trust-bar" aria-label="Indicadores de confiança">
           <div className="shell trust-grid">
-            <div><strong>4,8</strong><span>estrelas no Google</span></div>
-            <div><strong>Ampla</strong><span>variedade de produtos</span></div>
-            <div><strong>Bons</strong><span>preços acessíveis</span></div>
-            <div><strong>Próximo</strong><span>atendimento elogiado</span></div>
+            <div className="trust-item">
+              <span className="trust-icon trust-icon-gold"><Star aria-hidden="true" fill="currentColor" /></span>
+              <p><strong>4,8 estrelas</strong><span>no Google</span></p>
+            </div>
+            <div className="trust-item">
+              <span className="trust-icon"><Store aria-hidden="true" /></span>
+              <p><strong>Ampla variedade</strong><span>de produtos</span></p>
+            </div>
+            <div className="trust-item">
+              <span className="trust-icon trust-icon-gold"><Tag aria-hidden="true" /></span>
+              <p><strong>Preços</strong><span>acessíveis</span></p>
+            </div>
+            <div className="trust-item">
+              <span className="trust-icon"><HeartHandshake aria-hidden="true" /></span>
+              <p><strong>Atendimento</strong><span>elogiado</span></p>
+            </div>
           </div>
         </section>
 
-        <section className="section products-section" id="produtos">
+        <section className="section products-section" id="produtos" tabIndex={-1}>
           <div className="shell">
             <div className="products-heading-row">
               <SectionHeading
@@ -137,11 +156,10 @@ export default function Home() {
             </div>
 
             <div className="category-grid">
-              {siteData.categories.map((category, index) => {
+              {siteData.categories.map((category) => {
                 const Icon = categoryIcons[category.icon];
                 return (
                   <article className="category-card" key={category.title}>
-                    <span className="card-number">0{index + 1}</span>
                     <span className="category-icon"><Icon aria-hidden="true" size={24} strokeWidth={1.7} /></span>
                     <h3>{category.title}</h3>
                     <p>{category.description}</p>
@@ -156,7 +174,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section about-section" id="diferenciais">
+        <section className="section about-section" id="diferenciais" tabIndex={-1}>
           <div className="shell about-grid">
             <div className="about-panel">
               <span className="about-panel-label">Escolhas para o dia a dia</span>
@@ -183,7 +201,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section reviews-section" id="avaliacoes">
+        <section className="section reviews-section" id="avaliacoes" tabIndex={-1}>
           <div className="shell">
             <div className="reviews-top">
               <SectionHeading kicker="Avaliações" title="Quem conhece, recomenda" />
@@ -202,7 +220,6 @@ export default function Home() {
                   <footer>
                     <span className="review-avatar" aria-hidden="true">{review.initials}</span>
                     <p><strong>{review.name}</strong><small>Avaliação do Google</small></p>
-                    <BadgeCheck className="review-check" aria-label="Avaliação identificada" />
                   </footer>
                 </article>
               ))}
@@ -210,7 +227,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section location-section" id="localizacao">
+        <section className="section location-section" id="localizacao" tabIndex={-1}>
           <div className="shell">
             <SectionHeading
               kicker="Visite a EBE"
@@ -240,7 +257,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section social-section" id="redes">
+        <section className="section social-section" id="redes" tabIndex={-1}>
           <div className="shell">
             <SectionHeading
               kicker="Conecte-se"
@@ -285,7 +302,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="shell footer-grid">
           <div className="footer-brand">
-            <img src="/ebe-logo.png" alt="EBE — Empório Bem Estar Distribuidora" width="886" height="626" loading="lazy" />
+            <Image src="/ebe-logo.png" alt="EBE — Empório Bem Estar Distribuidora" width="886" height="626" loading="lazy" unoptimized />
             <h2>{siteData.fullName}</h2>
             <p>Vitaminas, suplementos e uma ampla variedade de produtos naturais em Marituba–PA.</p>
           </div>
@@ -298,6 +315,7 @@ export default function Home() {
             <p>{siteData.address.display}<br />CEP {siteData.address.postalCode}</p>
             <p>Seg., qua., sex. e sáb.<br />08:00–12:00 e 16:00–19:00</p>
             <p>Ter. e qui.<br />08:00–12:00 e 16:00–18:30</p>
+            <p>Domingo<br />Fechado</p>
           </div>
           <div className="footer-column">
             <h3>Conecte-se</h3>

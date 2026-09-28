@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next';
 
-const siteUrl = 'https://ebe-distribuidora-marituba.eurenatosouza5.chatgpt.site';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    ...(siteUrl ? { sitemap: `${new URL(siteUrl).origin}/sitemap.xml` } : {}),
   };
 }

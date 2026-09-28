@@ -1,5 +1,8 @@
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const siteUrl = configuredSiteUrl ? new URL(configuredSiteUrl).origin : undefined;
+
 export const siteData = {
-  url: 'https://ebe-distribuidora-marituba.eurenatosouza5.chatgpt.site',
+  url: siteUrl,
   name: 'EBE Distribuidora',
   fullName: 'Empório Bem Estar Distribuidora',
   description: 'Vitaminas, suplementos e produtos naturais em Marituba–PA.',
@@ -89,7 +92,8 @@ export const structuredData = {
   alternateName: siteData.name,
   description: siteData.description,
   url: siteData.url,
-  image: `${siteData.url}/og.png`,
+  image: siteData.url ? `${siteData.url}/og.png` : undefined,
+  hasMap: siteData.links.maps,
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteData.address.street,
