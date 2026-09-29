@@ -1,0 +1,7 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NITRO_PRESET = "netlify"
+  NEXT_PUBLIC_SITE_URL = "https://ebe-distribuidora-622.netlify.app"
